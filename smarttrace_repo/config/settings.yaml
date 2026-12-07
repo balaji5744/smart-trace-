@@ -1,0 +1,33 @@
+camera:
+  index: 0 # 0 is usually built-in laptop cam; 1 is external Logitech USB webcam
+  width: 1280
+  height: 720
+  autofocus: 0 # Lock focus so focal length (fx, fy) stays constant
+
+calibration:
+  chessboard_rows: 6 # Inner corners vertically (7x10 squares = 6x9 inner corners)
+  chessboard_cols: 9 # Inner corners horizontally
+  square_size_mm: 24.0 # Measure your printed square size with a ruler and update this!
+  calib_images_dir: "data/chessboard_imgs"
+  intrinsic_file: "data/camera_calib.npz"
+  homography_file: "data/H_matrix.npz"
+
+workspace:
+  width_mm: 220.0 # Target X workspace from proposal
+  height_mm: 220.0 # Target Y workspace from proposal
+  aruco_dict: "DICT_4X4_50"
+  corner_ids: [0, 1, 2, 3] # ID 0=(0,0), ID 1=(300,0), ID 2=(300,300), ID 3=(0,300)
+  pen_marker_id: 4 # ArUco tag attached near the wireless pen tip
+  toolhead_marker_id: 5 # ArUco tag on XY stage toolhead for error verification
+  pen_tag_size_mm: 16.0
+  pen_tip_height_mm: 42.5
+
+comms:
+  pen_udp_ip: "0.0.0.0"
+  pen_udp_port: 5005
+  stage_mode: "dry" # Options: "wifi" or "serial"
+  stage_wifi_ip: "192.168.4.1"
+  stage_wifi_port: 23 # MKS DLC32 GRBL Telnet port
+  stage_serial_port: "COM4"
+  stage_baud: 115200
+  feed_rate: 3000 # mm/min
